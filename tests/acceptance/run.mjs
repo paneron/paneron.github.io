@@ -65,22 +65,78 @@ function recordFail(label, detail = '') {
   console.error(`FAIL  ${label}${detail ? ` — ${detail}` : ''}`)
 }
 
+const HTML_ENTITIES = {
+  '\u0026amp;': '&',
+  '\u0026lt;': '<',
+  '\u0026gt;': '>',
+  '\u0026quot;': '"',
+  '\u0026#39;': "'",
+  '\u0026#x27;': "'",
+  '\u0026apos;': "'",
+  '\u0026mdash;': '\u2014',
+  '\u0026ndash;': '\u2013',
+  '\u0026minus;': '\u2212',
+  '\u0026nbsp;': ' ',
+  '\u0026ensp;': ' ',
+  '\u0026emsp;': ' ',
+};
+
+// Single-pass entity decode via lookup map: each match is consumed once, so a
+// decoded '&' is never re-scanned (no double-unescaping).
+function decodeEntities(text) {
+  return text.replace(
+    /\u0026(?:amp|lt|gt|quot|apos|nbsp|ensp|emsp|mdash|ndash|minus|#39|#x27);/g,
+    (m) => HTML_ENTITIES[m] ?? m,
+  );
+}
+
+// Strip markup with a hand-rolled scanner instead of a regex tag filter:
+// honors quoted attribute values and drops script/style content (including
+// end tags written like </script >).
+function stripMarkup(html) {
+  const lower = html.toLowerCase();
+  const out = [];
+  let i = 0;
+  while (i < html.length) {
+    const lt = html.indexOf('<', i);
+    if (lt < 0) {
+      out.push(html.slice(i));
+      break;
+    }
+    out.push(html.slice(i, lt), ' ');
+    let j = lt + 1;
+    let quote = null;
+    while (j < html.length) {
+      const c = html[j];
+      if (quote) {
+        if (c === quote) quote = null;
+      } else if (c === '"' || c === "'") {
+        quote = c;
+      } else if (c === '>') {
+        break;
+      }
+      j++;
+    }
+    let k = lt + 1;
+    while (k < j && ' \t\r\n'.indexOf(html[k]) >= 0) k++;
+    let e = k;
+    while (e < j && ' \t\r\n/>'.indexOf(html[e]) < 0) e++;
+    const name = lower.slice(k, e);
+    let next = j + 1;
+    if ((name === 'script' || name === 'style') && html[j - 1] !== '/') {
+      const close = lower.indexOf('</' + name, j);
+      next = close < 0 ? html.length : html.indexOf('>', close) + 1;
+    }
+    i = next;
+  }
+  return out.join('');
+}
+
 function htmlToText(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\u0026amp;/g, '&')
-    .replace(/\u0026lt;/g, '<')
-    .replace(/\u0026gt;/g, '>')
-    .replace(/\u0026quot;/g, '"')
-    .replace(/\u0026#39;|\u0026apos;|\u0026#x27;/g, "'")
-    .replace(/\u0026mdash;/g, '\u2014')
-    .replace(/\u0026ndash;/g, '\u2013')
-    .replace(/\u0026minus;/g, '\u2212')
-    .replace(/\u0026nbsp;|\u0026ensp;|\u0026emsp;|\u2002|\u2003|\u00a0/g, ' ')
+  return decodeEntities(stripMarkup(html))
+    .replace(/[\u2002\u2003\u00a0]/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim()
+    .trim();
 }
 
 function extractTitle(html) {
