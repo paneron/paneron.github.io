@@ -1,0 +1,28 @@
+---
+import { format, formatRelative, parseJSON } from 'date-fns';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReleaseCard from '../components/ReleaseCard.vue';
+import discoverReleases from '../lib/discover-releases';
+
+const releases = await discoverReleases();
+const latestRelease = releases[0];
+
+const dateTextRelative = latestRelease
+  ? formatRelative(parseJSON(latestRelease.publishedAt), new Date())
+  : '';
+const dateTextAbsolute = latestRelease
+  ? format(parseJSON(latestRelease.publishedAt), 'MMMM yyyy')
+  : '';
+---
+
+<BaseLayout title="Paneron">
+  <h2 class="page-title">Paneron aims to simplify collaborative structured data editing.</h2>
+  <div class="card home-card">
+    <ReleaseCard
+      client:visible
+      release={latestRelease}
+      dateTextRelative={dateTextRelative}
+      dateTextAbsolute={dateTextAbsolute}
+    />
+  </div>
+</BaseLayout>

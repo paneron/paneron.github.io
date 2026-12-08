@@ -1,0 +1,228 @@
+/* Tailwind 4 via @tailwindcss/vite.
+   Design tokens + dark theme live in @layer base for visual parity with the
+   pre-migration emotion styles (see MIGRATION-NOTES.md). */
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --color-primary: #495563;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+@layer base {
+  :root {
+    --gradient-from: rgb(88, 98, 110);
+    --gradient-to: rgb(123, 129, 136);
+    --card-bg: white;
+    --text-color: black;
+    --label-color: #444;
+    --link-color: rgb(73, 85, 99);
+    --topbar-bg: rgba(0, 0, 0, 0.1);
+    --topbar-item-bg: rgba(0, 0, 0, 0.2);
+    --button-gradient: linear-gradient(135deg, rgb(100, 106, 114) 50%, rgb(52, 64, 77) 50%);
+    --button-inset: rgb(52, 64, 77);
+  }
+
+  [data-theme="dark"] {
+    --gradient-from: rgb(26, 30, 36);
+    --gradient-to: rgb(48, 54, 63);
+    --card-bg: #262b32;
+    --text-color: #dfe3e8;
+    --label-color: #aab3bd;
+    --link-color: #a9bad3;
+    --topbar-bg: rgba(0, 0, 0, 0.25);
+    --topbar-item-bg: rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.4;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+
+    margin: 0;
+    padding: 0;
+    padding-bottom: 2rem;
+
+    min-height: 100vh;
+    background-image: linear-gradient(157deg, var(--gradient-from), var(--gradient-to));
+    color: var(--text-color);
+  }
+
+  p {
+    font-size: 100%;
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--link-color);
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .svg-inline--fa {
+    display: inline-block;
+    vertical-align: -0.125em;
+    height: 1em;
+    width: 1em;
+  }
+}
+
+/* ---- Parity components (pre-migration paneron-website-common styling) ---- */
+
+.page-container {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  justify-content: center;
+  max-width: 100vw;
+}
+
+.top-bar {
+  align-self: stretch;
+
+  display: flex;
+  flex-flow: row nowrap;
+  margin: 0;
+
+  overflow: hidden;
+  background: var(--topbar-bg);
+  font-size: 90%;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media screen and (min-width: 800px) {
+  .top-bar {
+    margin: 0 auto;
+    width: 80vw;
+    border-radius: 0 0 0.75rem 0.75rem;
+  }
+}
+
+.top-bar-item {
+  padding: 0.5rem 1rem;
+  font-weight: 400;
+  color: inherit;
+}
+
+a.top-bar-item {
+  text-decoration: none;
+}
+
+.top-bar-item.selected {
+  font-weight: 800;
+  background: var(--topbar-item-bg);
+  color: white;
+}
+
+.page-title {
+  margin: 0.83em 0;
+  font-weight: 200;
+  font-size: 200%;
+  color: white;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+/* Shaded card */
+.card {
+  position: relative;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(0, 0, 0, 0.1) inset;
+
+  background: var(--card-bg);
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.card:before,
+.card:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+  top: 50%;
+  bottom: 0;
+  left: 10px;
+  right: 10px;
+  border-radius: 100px / 10px;
+}
+
+@media screen and (min-width: 800px) {
+  .card {
+    border-radius: 0.75rem;
+    max-width: 80vw;
+  }
+}
+
+.home-card {
+  padding: 1.4rem;
+}
+
+.btn {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.5em 1rem;
+  color: white;
+  font-weight: 400;
+
+  background: var(--button-gradient);
+  transition: box-shadow 0.1s linear, text-shadow 0.1s linear, background-position 0.1s linear;
+  background-size: 200% 200%;
+  background-position: 0% 30%;
+
+  text-shadow: rgba(0, 0, 0, 0.4) 0.05rem 0.05rem 0.1rem;
+  box-shadow:
+    var(--button-inset) 0 0 0rem 0.1rem inset,
+    rgba(255, 255, 255, 0.3) 0.1rem 0.4rem 0.7em -0.2em inset;
+}
+
+.btn:hover,
+.btn:active,
+.btn:focus {
+  text-decoration: none;
+  text-shadow: rgba(0, 0, 0, 0.2) 0.05rem 0.05rem 0.25rem;
+  box-shadow:
+    var(--button-inset) 0 0 0rem 0.1rem inset,
+    rgba(255, 255, 255, 0) 0.1rem 0.4rem 1rem inset;
+}
+
+.release-label {
+  font-size: 14px;
+  color: var(--label-color);
+  margin: 0;
+  margin-left: 0.1rem;
+}
+
+@media screen and (min-width: 800px) {
+  .release-label {
+    padding-right: 2rem;
+  }
+}
+
+.release-body p {
+  margin: 0.5rem 0;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
