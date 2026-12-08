@@ -1,6 +1,7 @@
 /artifacts
 /dist
 /compiled
+/.astro
 /node_modules
 yarn-error.log
 /tmp
