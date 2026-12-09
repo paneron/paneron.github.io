@@ -26,3 +26,6 @@ jobs:
         run: node tests/acceptance/run.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run unit tests
+        run: npm test

@@ -1,0 +1,5 @@
+id: paneron
+name: Paneron
+base: https://www.paneron.org
+contentDir: src/content/posts
+outDir: dist/news-data
