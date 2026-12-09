@@ -323,6 +323,25 @@ async function runSitemapChecks(baseUrl) {
   }
 }
 
+async function runNewsmlChecks(baseUrl) {
+  const feedPath = path.join(DIST_DIR, 'news-data', 'newsml.xml')
+  if (!fs.existsSync(feedPath)) {
+    recordFail('newsml: dist/news-data/newsml.xml', 'missing dist/news-data/newsml.xml')
+    return
+  }
+  try {
+    const res = await fetch(`${baseUrl}/news-data/newsml.xml`)
+    const body = await res.text()
+    if (res.status !== 200 || !body.includes('<newsMessage')) {
+      recordFail('newsml: /news-data/newsml.xml', `expected 200 + newsMessage, got ${res.status}`)
+    } else {
+      recordPass('newsml: /news-data/newsml.xml', 'NewsML-G2 feed present')
+    }
+  } catch (err) {
+    recordFail('newsml: /news-data/newsml.xml', err.message)
+  }
+}
+
 async function runThemeChecks(baseUrl) {
   // 1. Theme toggle control in header
   try {
@@ -421,6 +440,7 @@ async function main() {
       try {
         await runRouteChecks(baseUrl)
         await runSitemapChecks(baseUrl)
+        await runNewsmlChecks(baseUrl)
         await runThemeChecks(baseUrl)
       } finally {
         await new Promise((resolve) => server.close(resolve))

@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} — Paneron`} description={post.data.description}>
+  <h2 class="page-title">{post.data.title}</h2>
+  <div class="card home-card">
+    <p class="release-label">{post.data.date.toISOString().slice(0, 10)}</p>
+    <div class="release-body">
+      <Content />
+    </div>
+    <p style="margin-top: 1.5rem; margin-bottom: 0;">
+      <a href="/blog/">&larr; All posts</a>
+    </p>
+  </div>
+</BaseLayout>

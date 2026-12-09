@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout title="Blog — Paneron" description="News and updates from Paneron.">
+  <h2 class="page-title">News</h2>
+  <div class="card home-card">
+    {posts.map((post) => (
+      <article style="margin-bottom: 1.25rem;">
+        <p class="release-label">{post.data.date.toISOString().slice(0, 10)}</p>
+        <h3 style="margin: 0.25rem 0; font-size: 1.2rem; font-weight: 600;">
+          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+        </h3>
+        <p style="margin: 0.25rem 0 0;">{post.data.description}</p>
+      </article>
+    ))}
+  </div>
+</BaseLayout>
