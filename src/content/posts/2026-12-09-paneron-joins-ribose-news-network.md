@@ -1,12 +1,13 @@
 ---
-title: Paneron joins the Ribose NewsML-G2 news network
-description: Paneron.org now publishes dated news posts and emits a static NewsML-G2 feed at /news-data/newsml.xml.
 date: 2026-12-09
 canonicalPath: /blog/2026-12-09-paneron-joins-ribose-news-network
+
+title: "Paneron: registers your reference data can trust"
+description: "Browse, edit, and publish structured registers and datasets — with full history and no server to babysit."
 ---
 
-The Paneron website now includes a dated news section at `/blog/` backed by Astro content collections.
+Reference data dies in spreadsheets and is resurrected in bespoke databases. Paneron is a platform for structured registers and datasets: browse, edit, and publish reference data with full history, plugin-extensible, and git-backed.
 
-Alongside the HTML pages, the site build emits a static NewsML-G2 feed at `/news-data/newsml.xml` and per-article packages under `/news-data/articles/`. Each item links back to its canonical post URL on `https://www.paneron.org`.
+Paneron grew out of real standards-maintenance work — the registers that standards bodies actually run — and it treats provenance and history as features, not audit accidents.
 
-The Ribose network hub (`www.ribose.com`) can ingest `/news-data/newsml.xml` at build time to syndicate posts published here with attribution and canonical links.
+Paneron is developed in the open under the [paneron organization](https://github.com/paneron); the desktop distribution and the documentation are on this site.
