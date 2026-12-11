@@ -86,6 +86,30 @@ describe('NewsML-G2 spoke emission', () => {
       );
     }
 
+    // 4b. Acceptance checks for product launch post (issue #10)
+    const internalSlugRe = /joins-ribose-news-network|ribose-news-network/i;
+    assert.ok(
+      posts.every((p) => !internalSlugRe.test(p.id)),
+      'internal network-membership post must not exist in src/content/posts',
+    );
+    assert.ok(!internalSlugRe.test(feedXml), 'internal post must not appear in newsml.xml');
+    assert.ok(!internalSlugRe.test(listingHtml), 'internal post must not appear in /blog');
+    assert.ok(
+      !existsSync(join('dist', 'blog', '2026-12-09-paneron-joins-ribose-news-network')),
+      'old internal post directory must not exist in dist/blog',
+    );
+
+    const headlineCanonicalMatch = feedXml.match(/<link\s+rel="irel:canonical"\s+href="([^"]+)"/);
+    assert.ok(headlineCanonicalMatch, 'feed must have a headline canonical link');
+    assert.strictEqual(
+      headlineCanonicalMatch[1],
+      `${BASE_URL}/blog/2026-12-09-introducing-paneron`,
+    );
+    assert.ok(
+      listingHtml.includes('Paneron: a platform for structured registers with full history'),
+      'listing page must show product launch post title',
+    );
+
     // 5. Re-emitting produces byte-identical output (determinism)
     const beforeFiles = walkFiles(OUT_DIR);
     const beforeBytes = new Map(beforeFiles.map((f) => [f, readFileSync(f)]));
