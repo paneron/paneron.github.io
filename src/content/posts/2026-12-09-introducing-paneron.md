@@ -1,8 +1,6 @@
 ---
 date: 2026-12-09
-canonicalPath: /blog/2026-12-09-paneron-joins-ribose-news-network
-
-
+canonicalPath: /blog/2026-12-09-introducing-paneron
 title: "Paneron: a platform for structured registers with full history"
 description: "Paneron is a desktop platform for structured registers and datasets — browse, edit, and publish reference data with full history."
 ---
