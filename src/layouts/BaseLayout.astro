@@ -43,6 +43,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.pane
     <div class="page-container">
       <TopBar />
       <slot />
+      <footer class="site-footer">
+        <nav aria-label="Footer">
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
+      </footer>
     </div>
   </body>
 </html>
