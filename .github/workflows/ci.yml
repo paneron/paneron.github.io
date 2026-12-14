@@ -27,5 +27,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check site conformance
+        run: npm run check:conformance
+
       - name: Run unit tests
         run: npm test

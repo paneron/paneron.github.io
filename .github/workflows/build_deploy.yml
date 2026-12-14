@@ -49,6 +49,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check site conformance
+        run: npm run check:conformance
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
