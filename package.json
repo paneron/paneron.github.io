@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/emit-newsml.mjs",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
     "preview": "astro preview",
     "test": "node --test \"tests/*.test.mjs\"",
     "clean": "rm -rf dist .astro"

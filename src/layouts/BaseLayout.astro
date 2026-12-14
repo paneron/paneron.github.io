@@ -1,15 +1,18 @@
 ---
 import '../styles/global.css';
 import TopBar from '../components/TopBar.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
+  canonical?: boolean;
 }
 
 const {
   title,
   description = 'Paneron aims to simplify collaborative structured data editing.',
+  canonical = true,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.paneron.org');
@@ -23,7 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.pane
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {canonical ? <link rel="canonical" href={canonicalURL} /> : <meta name="robots" content="noindex" />}
     <script is:inline>
       // Initialize the theme before first paint to avoid FOUC.
       (function () {
@@ -43,12 +46,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://www.pane
     <div class="page-container">
       <TopBar />
       <slot />
-      <footer class="site-footer">
-        <nav aria-label="Footer">
-          <a href="/privacy/">Privacy</a>
-          <a href="/terms/">Terms</a>
-        </nav>
-      </footer>
+      <Footer />
     </div>
   </body>
 </html>

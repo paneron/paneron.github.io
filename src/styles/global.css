@@ -93,7 +93,7 @@
   align-self: stretch;
 
   display: flex;
-  flex-flow: row nowrap;
+  flex-flow: column nowrap;
   margin: 0;
 
   overflow: hidden;
@@ -102,11 +102,53 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
+.top-bar-main {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  width: 100%;
+}
+
+.top-bar-nav {
+  display: none;
+  flex-flow: column nowrap;
+  width: 100%;
+  order: 3;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.top-bar-nav.is-open {
+  display: flex;
+}
+
+.top-bar-actions {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  margin-left: auto;
+}
+
 @media screen and (min-width: 800px) {
   .top-bar {
     margin: 0 auto;
     width: 80vw;
     border-radius: 0 0 0.75rem 0.75rem;
+  }
+
+  .top-bar-main {
+    flex-flow: row nowrap;
+  }
+
+  .top-bar-nav {
+    display: flex;
+    flex-flow: row nowrap;
+    width: auto;
+    order: 0;
+    border-top: none;
+  }
+
+  .nav-toggle {
+    display: none;
   }
 }
 
@@ -171,21 +213,6 @@ a.top-bar-item {
   padding: 1.4rem;
 }
 
-/* Site footer: legal links, kept unobtrusive on the gradient background. */
-.site-footer {
-  align-self: stretch;
-  margin-top: 2rem;
-  padding: 1rem;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--label-color);
-}
-
-.site-footer a {
-  color: var(--link-color);
-  margin: 0 0.5rem;
-}
-
 .btn {
   display: inline-block;
   margin-bottom: 0.5rem;
@@ -234,10 +261,71 @@ a.top-bar-item {
   margin: 0.5rem 0;
 }
 
-.theme-toggle {
+.theme-toggle,
+.nav-toggle {
   background: none;
   border: none;
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.legal-card {
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.legal-card h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.legal-card p {
+  margin: 0;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1rem 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media screen and (min-width: 800px) {
+  .site-footer {
+    max-width: 80vw;
+  }
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-footer a:hover,
+.site-footer a:focus {
+  color: white;
+}
+
+.site-footer-attribution,
+.site-footer-copyright {
+  margin: 0.35rem 0;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
 }
